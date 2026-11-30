@@ -1,10 +1,31 @@
-# Mini 2 demo: work before the aircraft arrives
-
-Working branch: `charlotte-mini2-demo`, based on main `3a323e9`.
+# Mini 2 demo and field retest
 
 Goal: a reviewed preset flight, video sampled on the laptop, an animal-shaped
 candidate and image/time/location evidence for human review. Toy detections are
 not injury diagnoses. No real rescue messages or case creation in this path.
+
+## Planned Litchi capture retest
+
+The short draft has three waypoints and about 25 m of route length. The
+60 m survey in the presentation is an illustrative monitoring scenario.
+Record field settings only after the pilot has reviewed the approved site.
+
+| Setting | What to configure or record |
+| --- | --- |
+| Route | Save the reviewed Litchi mission and record the actual route length. Place the staged plush target beside the filming pass and record its horizontal offset from the route. |
+| Flight height and speed | Record the waypoint altitudes, their reference (relative to takeoff or above ground), and the filming speed. Confirm these with the pilot for the actual site. |
+| Heading and tilt | Set Heading Mode to **Waypoint Defined** (**Custom** on iOS). Assign the plush's ground pin as the point of interest on the filming waypoints and select **Focus POI** for gimbal pitch. Verify the framing in the preflight review. |
+| Recording | Confirm **4K at 30 fps** in the capture app and record to the aircraft's microSD. Verify recording starts before the filming pass. |
+| Flight evidence | Save the Litchi mission, the flight log from the device that flew it, and the original onboard MP4 together. Record any pilot intervention, interruption, or change from the plan. |
+
+The retest is complete when the pilot confirms that the aircraft followed the
+planned filming waypoints under Litchi control and the flight log confirms the
+track. Check the video separately for framing, motion blur, and whether the
+target stayed visible. If the team repeats the pass, use the same detector and
+report detection rate and target size in pixels for each pass.
+
+[Litchi waypoint controls and flight logs](https://flylitchi.com/help) ·
+[DJI Mini 2 video specifications](https://www.dji.com/support/product/mini-2)
 
 ## What works now
 
