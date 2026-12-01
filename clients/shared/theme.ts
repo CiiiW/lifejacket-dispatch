@@ -1,9 +1,17 @@
+/**
+ * One design system for both clients.
+ *
+ * Deep ocean navy ground, seafoam accent, light type. Cards are translucent
+ * white over the navy rather than solid fills, which is what gives the
+ * glassmorphism; on web they also get a real backdrop blur (see `glass`).
+ *
+ * Both apps import from here so a palette change lands in one place instead
+ * of being retyped across five screens.
+ */
+
 import { Platform, type TextStyle, type ViewStyle } from 'react-native';
 
-const isWeb = Platform.OS === 'web';
-
-// Keep the existing React Native Web surfaces on their current palette.
-const webColors = {
+export const colors = {
   /** Deep ocean navy. The ground everything sits on. */
   background: '#0B132B',
   /** A half-step up from the ground, for panels that need separating. */
@@ -28,34 +36,6 @@ const webColors = {
   warning: '#FFC043',
   success: '#5BD99A',
 } as const;
-
-const nativeColors = {
-  background: '#F4FAF7',
-  backgroundElevated: '#FFFFFF',
-  glassFill: '#FFFFFF',
-  glassFillStrong: '#E8F4EF',
-  border: '#CBE1D9',
-  borderStrong: '#87AA9E',
-  accent: '#006553',
-  accentSoft: '#E0F4EB',
-  onAccent: '#FFFFFF',
-  text: '#123C37',
-  textMuted: '#526B66',
-  textFaint: '#5C726D',
-  danger: '#A12D34',
-  warning: '#86500C',
-  success: '#1A6C44',
-} as const;
-
-export const colors = {
-  ...(isWeb ? webColors : nativeColors),
-  onHighlight: '#06182E',
-  mapOverlay: isWeb ? 'rgba(11, 19, 43, 0.92)' : '#FFFFFF',
-  warningSoft: isWeb ? 'rgba(255, 192, 67, 0.10)' : '#FFF0DE',
-  warningBorder: isWeb ? 'rgba(255, 192, 67, 0.40)' : '#D9AB6A',
-} as const;
-
-export const statusBarStyle = isWeb ? 'light' : 'dark';
 
 /** 12px on cards, per the design spec. */
 export const radius = {
@@ -109,18 +89,22 @@ export const shadow = {
   soft: Platform.select({
     web: { boxShadow: '0 8px 24px rgba(0, 0, 0, 0.35)' },
     default: {
-      shadowColor: '#123C37',
-      shadowOpacity: 0.12,
-      shadowRadius: 12,
-      shadowOffset: { width: 0, height: 4 },
-      elevation: 3,
+      shadowColor: '#000',
+      shadowOpacity: 0.35,
+      shadowRadius: 16,
+      shadowOffset: { width: 0, height: 8 },
+      elevation: 8,
     },
   }) as ViewStyle,
 } as const;
 
 /**
- * Shared card treatment. Web keeps its translucent backdrop, while native
- * uses a solid surface to keep text legible over maps and tinted backgrounds.
+ * A glass card: translucent fill, hairline border, 12px corners.
+ *
+ * `backdropFilter` is a web-only CSS property that react-native-web passes
+ * through; it is what actually blurs what sits behind the card. Native has no
+ * equivalent without `expo-blur`, so there it degrades to the plain
+ * translucent fill, which still reads correctly.
  */
 export const glass = {
   backgroundColor: colors.glassFill,

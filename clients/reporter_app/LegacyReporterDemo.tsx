@@ -45,7 +45,7 @@ import { DEMO_MODE } from './src/lib/demo';
 import { useReporterStore } from './src/lib/reporterStore';
 import { reportStatus } from './src/lib/reportStatus';
 import { useMyReports } from './src/lib/useMyReports';
-import { colors, spacing, statusBarStyle, type } from './src/lib/theme';
+import { colors, spacing, type } from './src/lib/theme';
 
 type TabName = 'report' | 'reports' | 'messages';
 
@@ -176,7 +176,7 @@ export default function App() {
     return (
       <KeyboardAvoidingView style={styles.root} behavior="padding">
         <SafeAreaView style={styles.root}>
-          <StatusBar style={statusBarStyle} />
+          <StatusBar style="light" />
           <PhoneSetupScreen onSave={store.setPhone} />
         </SafeAreaView>
       </KeyboardAvoidingView>
@@ -203,7 +203,7 @@ export default function App() {
     // tab bar it would lift by too little.
     <KeyboardAvoidingView style={styles.root} behavior="padding">
       <SafeAreaView style={styles.root}>
-        <StatusBar style={statusBarStyle} />
+        <StatusBar style="light" />
 
         {!DEMO_MODE && (
           <View style={styles.banner}>

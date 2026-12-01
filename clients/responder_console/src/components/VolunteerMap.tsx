@@ -103,7 +103,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.sm,
     paddingVertical: spacing.xs,
     borderRadius: radius.sm,
-    backgroundColor: colors.mapOverlay,
+    backgroundColor: 'rgba(11, 19, 43, 0.82)',
   },
   legendText: { ...type.meta, fontSize: 11, color: colors.textMuted },
 });
