@@ -17,10 +17,8 @@
  */
 import { Linking, Pressable, SafeAreaView, StyleSheet, Text } from 'react-native';
 
-import { StatusBar } from 'expo-status-bar';
-
 import ReporterConsole from './LegacyReporterDemo';
-import { colors, spacing, statusBarStyle, type } from './src/lib/theme';
+import { colors, spacing, type } from './src/lib/theme';
 
 export default function App() {
   const forceConsole = process.env.EXPO_PUBLIC_LEGACY_REPORTER_DEMO === 'true';
@@ -30,7 +28,6 @@ export default function App() {
   if (safeTarget && !forceConsole) {
     return (
       <SafeAreaView style={styles.handoff}>
-        <StatusBar style={statusBarStyle} />
         <Text style={styles.brand}>LifeJacket</Text>
         <Text style={styles.lead}>
           Phone-verified reporting is available through the configured browser app.

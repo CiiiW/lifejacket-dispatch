@@ -20,7 +20,6 @@ import {
   RefreshControl,
   StyleSheet,
   Text,
-  useWindowDimensions,
   View,
 } from 'react-native';
 import MapView, { Circle, Marker } from 'react-native-maps';
@@ -39,8 +38,6 @@ export default function IncidentMapScreen({
 }: {
   onSelect: (incidentId: string) => void;
 }) {
-  const { width } = useWindowDimensions();
-  const compact = width < 640;
   const [pins, setPins] = useState<MapPin[] | null>(null);
   const [refreshing, setRefreshing] = useState(false);
   const [showClosed, setShowClosed] = useState(false);
@@ -83,9 +80,9 @@ export default function IncidentMapScreen({
   }
 
   return (
-    <View style={[styles.screen, compact && styles.screenCompact]}>
+    <View style={styles.screen}>
       <MapView
-        style={[styles.map, compact && styles.mapCompact]}
+        style={styles.map}
         initialRegion={{
           latitude: located[0]?.latitude ?? 36.8,
           longitude: located[0]?.longitude ?? -121.79,
@@ -115,7 +112,7 @@ export default function IncidentMapScreen({
         ))}
       </MapView>
 
-      <View style={[styles.panel, compact && styles.panelCompact]}>
+      <View style={styles.panel}>
         <Pressable
           style={[styles.filter, { alignSelf: 'flex-start', marginBottom: spacing.sm }, showDensity && styles.filterActive]}
           disabled={!density?.available || density.cells.length === 0}
@@ -171,7 +168,7 @@ export default function IncidentMapScreen({
                   {item.headline ?? item.species_common_name ?? 'Unidentified animal'}
                 </Text>
                 <Text style={styles.rowMeta} numberOfLines={1}>
-                  <Text style={{ color: severityColour(item.severity_level, 'ink') }}>
+                  <Text style={{ color: severityColour(item.severity_level) }}>
                     {severityLabel(item.severity_level)}
                   </Text>
                   {item.place_name ? ` · ${item.place_name}` : ''}
@@ -193,11 +190,9 @@ export default function IncidentMapScreen({
 
 const styles = StyleSheet.create({
   screen: { flex: 1, flexDirection: 'row', backgroundColor: colors.background },
-  screenCompact: { flexDirection: 'column' },
   loading: { flex: 1 },
   densityNote: { ...type.meta, color: colors.textMuted, fontSize: 11, marginBottom: spacing.md },
   map: { flex: 2 },
-  mapCompact: { flex: 1 },
   panel: {
     flex: 1,
     minWidth: 320,
@@ -207,7 +202,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
     paddingTop: spacing.lg,
   },
-  panelCompact: { minWidth: 0, borderLeftWidth: 0, borderTopWidth: 1, borderTopColor: colors.border },
   panelHeader: {
     flexDirection: 'row',
     alignItems: 'center',

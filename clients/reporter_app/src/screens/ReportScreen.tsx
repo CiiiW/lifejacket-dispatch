@@ -141,7 +141,7 @@ type Bubble =
  * red or amber: those mean danger elsewhere in the app, and a step like
  * "keep dogs away" is not a hazard warning.
  */
-const STEP_TINTS = [colors.accent, colors.success, '#6346A5', '#993563'];
+const STEP_TINTS = ['#48CAE4', '#5BD99A', '#9D8DF1', '#F58FB5'];
 
 /** How often to check whether a team has been dispatched, once intake ends. */
 const DISPATCH_POLL_MS = 15_000;
@@ -771,18 +771,10 @@ export default function ReportScreen({
       )}
 
       <View style={styles.header}>
-        <Image
-          source={require('../../public/lifejacket-sea-otter.webp')}
-          style={styles.mascot}
-          resizeMode="contain"
-          accessible={false}
-        />
-        <View style={styles.headerText}>
-          <Text style={styles.title}>Report an animal</Text>
-          {turn?.identified_as && (
-            <Text style={styles.progress}>Looks like: {turn.identified_as}</Text>
-          )}
-        </View>
+        <Text style={styles.title}>Report an animal</Text>
+        {turn?.identified_as && (
+          <Text style={styles.progress}>Looks like: {turn.identified_as}</Text>
+        )}
       </View>
 
       {/* Once triage is settled the outcome stays on screen. Scrolling back
@@ -984,7 +976,7 @@ function AnimalChoicePhoto({
  */
 function TranscriptBubble({ bubble }: { bubble: Bubble }) {
   if (bubble.kind === 'verdict') {
-    const tint = severityColour(bubble.severity, 'ink');
+    const tint = severityColour(bubble.severity);
     return (
       <View style={[styles.verdict, { borderColor: tint }]}>
         <View style={styles.verdictRow}>
@@ -1094,7 +1086,7 @@ function TranscriptBubble({ bubble }: { bubble: Bubble }) {
   }
 
   if (bubble.kind === 'reasons') {
-    const tint = severityColour(bubble.severity, 'ink');
+    const tint = severityColour(bubble.severity);
     return (
       <View style={[styles.card, { borderLeftColor: tint, borderLeftWidth: 4 }]}>
         <Text style={[styles.cardLabel, { color: tint }]}>
@@ -1192,18 +1184,10 @@ const styles = StyleSheet.create({
   animalNumber: { alignSelf: 'flex-start', backgroundColor: colors.accent, color: colors.onAccent, fontWeight: 'bold', paddingHorizontal: 5 },
   screen: { flex: 1, backgroundColor: colors.background },
   header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
-    marginHorizontal: spacing.lg,
-    marginTop: spacing.md,
-    marginBottom: spacing.sm,
-    padding: spacing.md,
-    backgroundColor: colors.accentSoft,
-    borderRadius: radius.lg,
+    paddingHorizontal: spacing.lg,
+    paddingTop: spacing.sm,
+    paddingBottom: spacing.md,
   },
-  mascot: { width: 42, height: 42, borderRadius: 21, backgroundColor: colors.backgroundElevated },
-  headerText: { flex: 1 },
   title: { ...type.display, color: colors.text },
   progress: { ...type.meta, color: colors.accent, marginTop: 2 },
   banner: {
@@ -1214,8 +1198,8 @@ const styles = StyleSheet.create({
     borderRadius: radius.card,
     gap: 1,
   },
-  bannerHeadline: { ...type.heading, fontSize: 17, color: colors.onHighlight },
-  bannerDetail: { ...type.meta, fontSize: 12.5, color: colors.onHighlight, lineHeight: 17 },
+  bannerHeadline: { ...type.heading, fontSize: 17, color: colors.onAccent },
+  bannerDetail: { ...type.meta, fontSize: 12.5, color: colors.onAccent, lineHeight: 17 },
   transcript: { flex: 1 },
   transcriptInner: { padding: spacing.lg, gap: spacing.sm },
   bubble: { maxWidth: '85%', padding: spacing.md, borderRadius: radius.lg },
@@ -1296,8 +1280,8 @@ const styles = StyleSheet.create({
     gap: spacing.xs,
   },
   safetyCard: {
-    backgroundColor: colors.warningSoft,
-    borderColor: colors.warningBorder,
+    backgroundColor: 'rgba(255, 192, 67, 0.10)',
+    borderColor: 'rgba(255, 192, 67, 0.40)',
     borderLeftWidth: 4,
     borderLeftColor: colors.warning,
   },
