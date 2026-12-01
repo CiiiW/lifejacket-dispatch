@@ -123,7 +123,7 @@ const styles = StyleSheet.create({
   label: {...type.label, color: colors.accent},
   body: {...type.meta, color: colors.text},
   meta: {...type.meta, color: colors.textMuted},
-  error: {...type.meta, color: '#ff9d9d'},
+  error: {...type.meta, color: colors.danger},
   banner: {...glass, padding: spacing.md, borderRadius: radius.card, gap: spacing.sm},
   actions: {flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm},
   button: {padding: spacing.sm, borderRadius: 8, backgroundColor: colors.backgroundElevated},
