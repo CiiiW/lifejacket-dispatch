@@ -25,7 +25,7 @@ import HandoverScreen from './src/screens/HandoverScreen';
 import DroneLabScreen from './src/screens/DroneLabScreen';
 import DroneIntakeScreen from './src/screens/DroneIntakeScreen';
 import DroneDemoScreen from './src/screens/DroneDemoScreen';
-import { colors, glass, radius, shadow, spacing, type } from './src/lib/theme';
+import { colors, glass, radius, shadow, spacing, statusBarStyle, type } from './src/lib/theme';
 import { useThreads } from './src/lib/useThreads';
 
 // TODO: replace with the signed-in responder once auth is in place.
@@ -70,7 +70,7 @@ export default function App() {
 
   return (
     <SafeAreaView style={styles.root}>
-      <StatusBar style="light" />
+      <StatusBar style={statusBarStyle} />
 
       <View style={styles.header}>
         <View style={styles.brandRow}>

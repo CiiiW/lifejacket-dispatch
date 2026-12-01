@@ -181,7 +181,7 @@ const styles = StyleSheet.create({
   faint: { ...type.meta, color: colors.textFaint },
   link: { ...type.label, color: colors.accent },
   severity: { borderRadius: radius.pill, paddingHorizontal: spacing.sm, paddingVertical: 3 },
-  severityText: { ...type.eyebrow, fontSize: 10, color: colors.onAccent },
+  severityText: { ...type.eyebrow, fontSize: 10, color: colors.onHighlight },
   actions: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm, marginTop: spacing.xs },
   button: {
     borderWidth: 1,

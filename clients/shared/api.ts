@@ -1067,22 +1067,21 @@ export interface ShiftHandover {
  * Note it switches on `severity_level`, which the backend computed -- the
  * client never derives severity from condition flags itself.
  *
- * Tuned for the navy ground in `theme.ts`: the earlier set was picked against
- * white and went muddy on a dark background, which matters when the colour is
- * the only thing separating "critical" from "monitor" at a glance.
+ * Bright fills stay visible on maps and dark surfaces. Use ink for labels
+ * on the light native cards.
  */
-export function severityColour(level: string | null): string {
+export function severityColour(level: string | null, tone: 'fill' | 'ink' = 'fill'): string {
   switch (level) {
     case 'critical':
-      return '#FF6B6B';
+      return tone === 'ink' ? '#A12D34' : '#FF6B6B';
     case 'respond':
-      return '#FF9F45';
+      return tone === 'ink' ? '#904410' : '#FF9F45';
     case 'monitor':
-      return '#FFC043';
+      return tone === 'ink' ? '#86500C' : '#FFC043';
     case 'guidance':
-      return '#5BD99A';
+      return tone === 'ink' ? '#1A6C44' : '#5BD99A';
     default:
-      return '#8D99AE';
+      return tone === 'ink' ? '#526B66' : '#8D99AE';
   }
 }
 
