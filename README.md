@@ -96,10 +96,36 @@ cd clients/reporter_app && npm ci
 npx expo start --web --port 19007
 ```
 
-- On a phone, set `EXPO_PUBLIC_API_URL=http://<your-LAN-IP>:8000`.
+- To open the public app on a phone, see **Public app on your phone (Expo Go)** below.
 - Phone-verified reporting and real staff sign-in need Firebase/SMS setup: [`reporter_phone.md`](docs/reporter_phone.md), [`network_console.md`](docs/network_console.md).
 - The model is set by `LLM_MODEL` (default `gemini-2.5-flash`) in `.env` ([`.env.example`](.env.example)); make sure it is still served on Vertex AI.
 - `make test` runs the backend tests offline. `python scripts/run_connected_scenario.py --with-drone` walks one case through the real API routes ([guide](docs/connected_drone_scenario.md)).
+
+</details>
+
+<details>
+<summary><strong>Public app on your phone (Expo Go)</strong></summary>
+
+Expo Go only displays the app. Your laptop serves it and runs the API, so first follow **Full stack with live Gemini calls** above through `make run`, which listens on your local network so the phone can reach it.
+
+1. **Install Expo Go** on the phone. The project uses Expo SDK 58; if Expo Go says the project is incompatible, update Expo Go.
+2. **Use the same Wi-Fi** on the phone and the laptop. Campus and public Wi-Fi often block phones from reaching laptops; a phone hotspot or a home network works.
+3. **Point the app at your laptop:**
+
+   ```bash
+   cd clients/reporter_app && npm ci
+   cp .env.example .env        # first time only
+   ipconfig getifaddr en0      # your laptop's Wi-Fi address on macOS (Windows: ipconfig)
+   ```
+
+   In `clients/reporter_app/.env`, set `EXPO_PUBLIC_API_URL=http://<that-address>:8000`.
+4. **Start it** with `npx expo start -c` in `clients/reporter_app`, then scan the QR code: with the Camera app on iPhone, or from inside Expo Go on Android. If Expo asks you to sign in, run `npx expo login` on the laptop and sign in to Expo Go on the phone.
+5. **Allow camera, photos and location** when asked. On first launch the app asks for a phone number once. This path is not phone-verified, and the app shows a banner saying so ([details](docs/reporter_phone.md#native-app)).
+
+Reports go to the API on your laptop, so they appear in the rescue console from the full-stack steps.
+
+- `EXPO_PUBLIC_DEMO_MODE=true` in the same `.env` pins **Share location** to Jetty Beach, Moss Landing, so your real position stays off screen recordings.
+- If the app hangs on "Starting your report", your laptop's address has probably changed, for example after switching networks. Check it again with `ipconfig getifaddr en0`, update `.env`, and restart with `npx expo start -c`.
 
 </details>
 
