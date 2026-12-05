@@ -93,10 +93,6 @@ The model is kept honest by one job per agent, agents checking each other, bound
 
 ### 2. Rescue console
 
-<div align="center">
-<img src="docs/evidence/network_console_fixture.png" width="720" alt="Rescue console fixture with fictional cases">
-</div>
-
 - **Triage map and incident card:** urgency-colored pins, species, hazards, live tide and weather ([`TriageMap.web.tsx`](clients/responder_console/src/components/TriageMap.web.tsx), [`IncidentDetailScreen.tsx`](clients/responder_console/src/screens/IncidentDetailScreen.tsx))
 - **Ranked responders** by distance and capability ([`matching.py`](backend/lifejacket/dispatch/matching.py)) and **reporter messaging** ([`reporter_thread.py`](backend/lifejacket/api/routes/reporter_thread.py))
 - **Decision:** ignore, dispatch a team, send volunteers ([`volunteers.py`](backend/lifejacket/services/volunteers.py)), or dispatch a drone ([`DecisionPanel.tsx`](clients/responder_console/src/components/DecisionPanel.tsx), [`coordinator_decisions.md`](docs/coordinator_decisions.md))
