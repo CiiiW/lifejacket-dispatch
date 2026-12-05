@@ -4,7 +4,7 @@
 
 **Multimodal agents and drones for wildlife rescue**
 
-Charlotte Zhang · Cindy Wang · Yuta Kobayashi
+Charlotte Zhang · Cindy Wang · Yuta Kobayashi<br>
 MS in Applied Data Science Capstone · University of Chicago · 2026
 
 [Architecture](#architecture) · [Run it](#run-it) · [Components](#components) · [Results](#results) · [Code map](#code-map)
